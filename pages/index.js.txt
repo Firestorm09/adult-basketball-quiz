@@ -1,0 +1,31 @@
+import { useState } from 'react';
+
+export default function Home() {
+  const [score, setScore] = useState(0);
+
+  const handleAnswer = (isCorrect) => {
+    setScore(score + (isCorrect ? 1 : 0));
+  };
+
+  return (
+    <div>
+      <h1>Adult Basketball Skill Level Quiz</h1>
+      <p>Score: {score}</p>
+      <div>
+        <p>Question 1: How often do you play basketball?</p>
+        <button onClick={() => handleAnswer(true)}>Regularly</button>
+        <button onClick={() => handleAnswer(false)}>Occasionally</button>
+      </div>
+      <div>
+        <p>Question 2: How would you rate your shooting accuracy?</p>
+        <button onClick={() => handleAnswer(true)}>High</button>
+        <button onClick={() => handleAnswer(false)}>Low</button>
+      </div>
+      <div>
+        <p>Question 3: How comfortable are you with advanced dribbling techniques?</p>
+        <button onClick={() => handleAnswer(true)}>Very Comfortable</button>
+        <button onClick={() => handleAnswer(false)}>Not Comfortable</button>
+      </div>
+    </div>
+  );
+}
